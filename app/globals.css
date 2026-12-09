@@ -488,7 +488,7 @@ a.nav-link.selected::after {
     animation-delay: 1.5s;
     animation-fill-mode: forwards;
     position: fixed;
-    bottom: 7em;
+    bottom: 11em;
     right: 1em;
     background-color: var(--color-6);
     width: 130px;
