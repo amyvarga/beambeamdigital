@@ -11,8 +11,12 @@ import { createClient } from "@/prismicio";
 import { SliceZone } from "@prismicio/react";
 import { components } from "@/slices";
 import {
+  BUSINESS_NAME,
+  BUSINESS_PHONE,
+  BUSINESS_TOWN,
   ORGANIZATION_ID,
   PERSON_ID,
+  SAME_AS,
   SITE_URL,
   serializeJsonLd,
 } from "@/lib/jsonLd";
@@ -20,13 +24,6 @@ import {
 const montserrat = localFont({
   src: "./fonts/montserrat-latin-variable.woff2",
   variable: "--font-montserrat",
-  display: "swap",
-  weight: "100 900",
-});
-
-const raleway = localFont({
-  src: "./fonts/raleway-latin-variable.woff2",
-  variable: "--font-raleway",
   display: "swap",
   weight: "100 900",
 });
@@ -61,9 +58,9 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": "ProfessionalService",
       "@id": ORGANIZATION_ID,
-      name: "Beam Beam Digital",
+      name: BUSINESS_NAME,
       url: SITE_URL,
       description:
         "Website design and build, e-commerce, search engine & conversion optimisation, automation & synchronisation | based in South Devon",
@@ -71,21 +68,24 @@ const jsonLd = {
       image: { "@id": logoId },
       founder: { "@id": PERSON_ID },
       email: "amymvarga@yahoo.co.uk",
-      telephone: "+44 7532 275361",
+      telephone: BUSINESS_PHONE,
+      ...(SAME_AS.length > 0 ? { sameAs: SAME_AS } : {}),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer enquiries",
         email: "amymvarga@yahoo.co.uk",
-        telephone: "+44 7532 275361",
+        telephone: BUSINESS_PHONE,
         availableLanguage: "English",
         areaServed: "GB",
       },
       address: {
         "@type": "PostalAddress",
-        addressRegion: "South Devon",
+        addressLocality: BUSINESS_TOWN,
+        addressRegion: "Devon",
         addressCountry: "GB",
       },
       areaServed: [
+        { "@type": "City", name: BUSINESS_TOWN },
         { "@type": "Place", name: "South Devon" },
         { "@type": "Place", name: "South West England" },
         { "@type": "Country", name: "United Kingdom" },
@@ -110,6 +110,7 @@ const jsonLd = {
       name: "Amy Varga",
       url: `${SITE_URL}/about-me`,
       jobTitle: "Freelance web developer",
+      sameAs: ["https://www.linkedin.com/in/amy-varga/"],
       worksFor: { "@id": ORGANIZATION_ID },
     },
     {
@@ -135,7 +136,7 @@ export default async function RootLayout({
   const footerSlices = page.data.slices.filter((s) => s.slice_type === "footer_navigation_and_services_regions");
 
   return (
-    <html lang="en" className={`${montserrat.variable} ${raleway.variable} ${bodoniModa.variable} ${cormorantGaramond.variable} `}>
+    <html lang="en" className={`${montserrat.variable} ${bodoniModa.variable} ${cormorantGaramond.variable} `}>
       <head>
         <script
           type="application/ld+json"
@@ -152,7 +153,7 @@ export default async function RootLayout({
           {children}
         </main>
         <div className="sticky-button animate-fill">
-            <a href="contact">Get in touch</a>
+            <a href="/contact">Get in touch</a>
           </div>
         <SliceZone slices={footerSlices} components={components} />
         <CookieConsent />

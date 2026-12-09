@@ -12,7 +12,6 @@
     --color-6: #e87815;
 
     --font-family: var(--font-montserrat), sans-serif;
-    --font-logo: var(--font-raleway), sans-serif;
     --font-cursive: var(--font-bodoni-moda), serif;
     --font-heading: var(--font-cormorant-garamond), serif;
 
@@ -1106,14 +1105,6 @@ div.callToAction {
     padding-top: calc(var(--gap) / 2);
 }
 
-.page-text .quote {
-    display: block;
-    font-family: var(--font-heading);
-    font-weight: 400;
-    font-size: 1.75em;
-    line-height: 1.25em;
-}
-
 .page-text .block-img {
     margin: 2em 0;
 }
@@ -2137,4 +2128,13 @@ select:focus {
         padding: calc(var(--gap) * 2) calc(var(--gap) * 10);
         scroll-margin-top: 0;
     }*/
+}
+
+/* ============================================
+   404 PAGE
+   ============================================ */
+.not-found {
+    min-height: 50vh;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
 }

@@ -70,7 +70,7 @@ const MenuNavigation: FC<MenuNavigationProps> = ({ slice }) => {
         <Link href="/" className="nav-logo">
           <Image
             src="/images/logo.png"
-            alt=""
+            alt="Beam Beam Digital home"
             width={60}
             height={60}
             className="nav-logo-image"

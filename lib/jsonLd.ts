@@ -3,6 +3,17 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const PERSON_ID = `${SITE_URL}/about-me#amy-varga`;
 
+// Local business details. These must match the Google Business Profile exactly.
+export const BUSINESS_NAME = "Beam Beam Digital";
+export const BUSINESS_PHONE = "+44 7532 275361";
+export const BUSINESS_TOWN = "Totnes";
+
+// Official profiles for this business (sameAs in structured data).
+export const SAME_AS: string[] = [
+  "https://maps.app.goo.gl/6wzisMv4pciVTT337", // Google Business Profile
+  "https://www.linkedin.com/in/amy-varga/",
+];
+
 export type SchemaImageInput = {
   url?: string | null;
   alt?: string | null;

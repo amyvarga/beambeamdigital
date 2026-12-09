@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/ecommerce",
+        destination: "/web-developer-south-devon",
+        permanent: true,
+      },
+      {
         source: "/websites",
         destination: "/website-design-development",
         permanent: true,
